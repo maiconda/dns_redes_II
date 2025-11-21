@@ -1,0 +1,16 @@
+version: '3.8'
+
+services:
+  bind9:
+    # Build: Diz para criar a imagem usando o Dockerfile que está nesta pasta (.)
+    build: .
+    container_name: dns-server
+
+    # Ports: "PortaDoSeuPC : PortaDoContainer"
+    # Usamos 5353 no PC para fugir do erro "address already in use"
+    ports:
+      - "7777:53/tcp"
+      - "7777:53/udp"
+
+    # Restart: Se o container cair, ele tenta subir sozinho
+    restart: unless-stopped

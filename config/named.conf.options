@@ -1,0 +1,28 @@
+// Lista de quem confiamos (Rede interna da AngelCorp e Docker)
+acl "trusted" {
+    127.0.0.0/8;    // Localhost
+    10.0.0.0/24;    // Rede da AngelCorp (Simulada)
+    172.16.0.0/12;  // Redes privadas do Docker
+    192.168.0.0/16; // Redes locais comuns
+};
+
+options {
+    directory "/var/cache/bind";
+
+    // RECURSIVIDADE (Segurança Crítica)
+    recursion yes;                 // Posso buscar sites fora? Sim.
+    allow-query { any; };          // Quem pode me perguntar coisas minhas? Todos.
+    allow-recursion { trusted; };  // Quem pode me pedir pra buscar sites fora? SÓ CONFIÁVEIS.
+
+    // ENCAMINHADORES (Forwarders)
+    // Se eu não souber o site, pergunto pra quem? (Google e Cloudflare)
+    forwarders {
+        8.8.8.8;
+        1.1.1.1;
+    };
+
+    // Segurança básica para ocultar versão do BIND (evita hackers curiosos)
+    version "Servidor DNS AngelCorp - Acesso Restrito";
+
+    listen-on-v6 { any; };
+};

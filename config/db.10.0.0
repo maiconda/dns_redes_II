@@ -1,0 +1,20 @@
+;
+; BIND reverse data file for 10.0.0.0/24
+;
+$TTL    604800
+@       IN      SOA     ns.angelcorp.com.br. admin.angelcorp.com.br. (
+                              2024112101 ; Serial
+                              604800     ; Refresh
+                              86400      ; Retry
+                              2419200    ; Expire
+                              604800 )   ; Negative Cache TTL
+;
+; Servidores de Nome
+@       IN      NS      ns.angelcorp.com.br.
+@       IN      NS      ns2.angelcorp.com.br.
+
+; Registos PTR (Pointer) - Mapeiam o último octeto do IP para o Nome
+1       IN      PTR     ns.angelcorp.com.br.
+2       IN      PTR     www.angelcorp.com.br.
+3       IN      PTR     mail.angelcorp.com.br.
+4       IN      PTR     intranet.angelcorp.com.br.

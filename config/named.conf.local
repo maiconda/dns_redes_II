@@ -1,0 +1,13 @@
+// Zona Direta: Transforma Nomes em IPs
+zone "angelcorp.com.br" {
+    type master;
+    file "/etc/bind/db.angelcorp.com.br";
+};
+
+// Zona Reversa: Transforma IPs em Nomes (Rede 10.0.0.0/24)
+// Note que o IP é escrito ao contrário: 10.0.0.x vira 0.0.10.in-addr.arpa
+zone "0.0.10.in-addr.arpa" {
+    type master;
+    file "/etc/bind/db.10.0.0";
+};
+

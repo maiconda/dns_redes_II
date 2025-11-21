@@ -1,0 +1,47 @@
+;
+; BIND data file for angelcorp.com.br
+;
+$TTL    604800
+@       IN      SOA     ns.angelcorp.com.br. admin.angelcorp.com.br. (
+                              2024112101 ; Serial (Formato YYYYMMDDnn)
+                              604800     ; Refresh
+                              86400      ; Retry
+                              2419200    ; Expire
+                              604800 )   ; Negative Cache TTL
+;
+; Servidores de Nome (Quem manda na zona)
+@       IN      NS      ns.angelcorp.com.br.
+@       IN      NS      ns2.angelcorp.com.br.
+
+; Registo MX (Quem recebe os e-mails)
+@       IN      MX      10 mail.angelcorp.com.br.
+
+; Registos A (Endereços IPv4)
+ns      IN      A       10.0.0.1
+ns2     IN      A       10.0.0.1   ; Apontamos para o mesmo IP neste lab
+www     IN      A       10.0.0.2
+mail    IN      A       10.0.0.3
+intranet IN     A       10.0.0.4
+
+; Registos AAAA (Endereços IPv6 - Opcional mas recomendado na atividade)
+ns      IN      AAAA    2001:db8:cafe::1
+www     IN      AAAA    2001:db8:cafe::2
+mail    IN      AAAA    2001:db8:cafe::3
+
+; Aliases (Apelidos - CNAME)
+; Se alguém procurar por ftp, vai para o mesmo IP do www
+ftp     IN      CNAME   www.angelcorp.com.br.
+
+; Registros TXT (Texto Livre e Políticas)
+; SPF: Diz que apenas o servidor com IP 10.0.0.3 pode mandar e-mails
+@       IN      TXT     "v=spf1 ip4:10.0.0.3 -all"
+
+; Descrição simples (apenas texto informativo)
+@       IN      TXT     "Departamento de TI da AngelCorp"
+
+; Registros SRV (Localização de Serviços)
+; Serviço: SIP (VoIP) | Protocolo: TCP | Porta: 5060 | Servidor: voip.angelcorp.com.br
+_sip._tcp       IN      SRV     10 0 5060 voip.angelcorp.com.br.
+
+; Precisamos definir o IP do servidor "voip" mencionado acima
+voip            IN      A       10.0.0.5
